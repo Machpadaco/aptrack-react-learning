@@ -1,16 +1,94 @@
-# React + Vite
+# APTrack React Learning
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+AI-Enabled Appointment and Promotion Tracking System rebuilt from scratch for learning React, 【entity-Express¦canonical_name=Express】, and MongoDB.
 
-Currently, two official plugins are available:
+Built by Machpadaco Global Services. Instructor: Engr Ejike Njuwa.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- Frontend: React, Vite, React Router
+- Backend: Node.js, 【entity-Express¦canonical_name=Express】
+- Database: MongoDB Atlas with Mongoose
+- Auth: JWT in httpOnly cookie
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project Structure
 
-## Expanding the Oxlint configuration
+- `src/` React frontend
+- `backend/` 【entity-Express¦canonical_name=Express】 API
+- `dist/` production frontend build, generated, not committed
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Local Development
+
+Install frontend dependencies:
+
+    npm install
+
+Install backend dependencies:
+
+    npm install --prefix backend
+
+Create `backend/.env` from `backend/.env.example` and fill real values locally. Never commit `backend/.env`.
+
+Create root `.env` for local frontend development:
+
+    VITE_API_BASE_URL=http://localhost:5000/api
+
+Run backend in one terminal:
+
+    cd backend
+    npm run dev
+
+Run frontend in another terminal from project root:
+
+    npm run dev
+
+Open http://localhost:5173
+
+## Production Build
+
+`.env.production` sets `VITE_API_BASE_URL=/api` for single-service deployment.
+
+Build:
+
+    npm run build
+
+Start production server from project root:
+
+    NODE_ENV=production CLIENT_URL=http://localhost:5000 npm start
+
+Open http://localhost:5000
+
+## Deployment, Render Single Web Service
+
+- Root Directory: leave blank
+- Build Command: `npm install && npm run build`
+- Start Command: `npm start`
+
+Environment variables on Render:
+
+- `NODE_ENV=production`
+- `CLIENT_URL=https://your-render-url.onrender.com`
+- `MONGODB_URI=your MongoDB Atlas connection string`
+- `JWT_SECRET=your long random secret`
+
+Do not set `PORT`, Render provides it.
+
+## API Routes
+
+- `GET /api/health`
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/me`
+- `GET /api/workflows`
+- `POST /api/workflows`
+- `DELETE /api/workflows/:id`
+- `GET /api/workflows/:workflowId/actions`
+- `POST /api/workflows/:workflowId/actions`
+- `PUT /api/workflows/:workflowId/actions/:actionId`
+- `DELETE /api/workflows/:workflowId/actions/:actionId`
+
+## Known Issues
+
+- Local development uses two servers, frontend 5173 and backend 5000. Production uses one server, backend serves built frontend.
+- In Git Bash, do not pass `VITE_API_BASE_URL=/api` on command line. Git Bash converts `/api` to a Windows path. Use `.env.production` instead.
